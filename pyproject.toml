@@ -1,0 +1,12 @@
+[project]
+name = "lakebridge-sdk"
+version = "0.1.0"
+dependencies = [
+    "databricks-sdk>=0.30.0",
+    "agent-framework>=0.1.0",
+    "agent-framework-anthropic",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.uv]
+managed = true

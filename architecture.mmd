@@ -1,0 +1,46 @@
+graph TD
+    subgraph "User Interface"
+        A[test_sdk_integration.py] --> B[LakebridgeClient]
+    end
+
+    subgraph "Core SDK (The Skeleton)"
+        B --> C[DialectFactory]
+        C --> D[MSSQLDialect]
+        B --> E[TranspilationSession]
+        E --> F[MigrationOrchestrator]
+        F --> G[WorkspaceManager]
+    end
+
+    subgraph "Phase 1: Rule-Based Transpilation"
+        F --> H[Lakebridge CLI]
+        H --> I[(Raw Spark SQL)]
+    end
+
+    subgraph "Phase 2: Agentic Refinement (The Brain)"
+        I --> J[MAF Agent / SQLRefiner]
+        J --> K[Anthropic Engine]
+        J --> L[SkillsProvider]
+        L --> M[Modular Skills /SKILL.md/]
+        
+        subgraph "Services & Tools"
+            J --> N[AgentToolbox]
+            N --> O[DatabricksValidator]
+            N --> P[FabricValidator]
+            O --> Q[SQL Warehouse /EXPLAIN/]
+        end
+    end
+
+    subgraph "Persistence & Resiliency"
+        F --> R[(SQLite Manifest)]
+        R --> S[Hashing: Source + Config]
+    end
+
+    subgraph "Output Artifacts"
+        J --> T[Clean SQL File]
+        J --> U[Migration Log .md]
+        J --> V[Databricks/Fabric Notebook]
+    end
+
+    %% Flow connections
+    S -.->|Check if Stale| F
+    Q -.->|Self-Correction| J
